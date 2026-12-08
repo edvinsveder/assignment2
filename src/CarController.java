@@ -37,8 +37,7 @@ public class CarController {
                 car.move();
                 // Checking collision with right and left walls
                 if (car.getX() <= 0 || car.getX() >= CarView.X - 115) {
-                    car.turnRight();
-                    car.turnRight();
+                   car.invertCar();
                 }
                 // Checking collision with top and bottom walls
                 if (car.getY() <= 0 || car.getY() >= CarView.Y - 300) {

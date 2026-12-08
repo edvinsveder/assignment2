@@ -60,6 +60,16 @@ public abstract class Car implements Movable {
         color = clr;
     }
 
+    public void invertCar() {
+        double temp = getCurrentSpeed();
+        this.stopEngine();
+        this.turnRight();
+        this.turnRight();
+        this.startEngine();
+        this.currentSpeed = temp;
+
+    }
+
     private void incrementSpeed(double amount) {
         savedSpeed = getCurrentSpeed(); // Saves speed in new variable in case speed goes above engine power so we can revert
         currentSpeed = getCurrentSpeed() + speedFactor() * amount;
